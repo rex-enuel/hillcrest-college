@@ -1,5 +1,7 @@
 import { NewsFeed } from '@/components/NewsFeed';
 
+export const dynamic = 'force-dynamic';
+
 export default function NewsPage() {
   return (
     <main className="min-h-screen bg-gray-50">
