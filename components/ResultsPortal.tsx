@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabase';
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
 
 export interface Result {
@@ -17,18 +16,20 @@ export function ResultsPortal() {
   const [results, setResults] = useState<Result[]>([]);
   const [loading, setLoading] = useState(true);
   const [studentId, setStudentId] = useState<string | null>(null);
+  const supabase = createClientComponentClient();
 
   useEffect(() => {
     let mounted = true;
-    const supabaseClient = createClientComponentClient();
 
     const initAuth = async () => {
-      const { data: { user } } = await supabaseClient.auth.getUser();
-      if (mounted && user) {
+      const { data: { user }, error } = await supabase.auth.getUser();
+      if (error || !user) {
+        if (mounted) setLoading(false);
+        return;
+      }
+      if (mounted) {
         setStudentId(user.id);
         fetchResults(user.id);
-      } else if (mounted) {
-        setLoading(false);
       }
     };
 
@@ -37,13 +38,18 @@ export function ResultsPortal() {
   }, []);
 
   const fetchResults = async (id: string) => {
-    const { data, error } = await supabase
-      .from('results')
-      .select('*')
-      .eq('student_id', id)
-      .order('created_at', { ascending: false });
-    if (!error && data) setResults(data);
-    setLoading(false);
+    try {
+      const { data, error } = await supabase
+        .from('results')
+        .select('*')
+        .eq('student_id', id)
+        .order('created_at', { ascending: false });
+      if (!error) setResults(data ?? []);
+    } catch {
+      setResults([]);
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (loading) return (

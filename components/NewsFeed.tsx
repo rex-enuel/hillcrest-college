@@ -16,12 +16,24 @@ export function NewsFeed() {
 
   useEffect(() => {
     const fetchNews = async () => {
-      const { data, error } = await supabase
-        .from('news')
-        .select('*')
-        .order('created_at', { ascending: false });
-      if (!error && data) setNews(data);
-      setLoading(false);
+      // Guard: if supabase client is null (missing env vars), exit cleanly
+      if (!supabase) {
+        setNews([]);
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const { data, error } = await supabase
+          .from('news')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (!error) setNews(data ?? []);
+      } catch {
+        setNews([]);
+      } finally {
+        setLoading(false);
+      }
     };
     fetchNews();
   }, []);
@@ -41,8 +53,12 @@ export function NewsFeed() {
   return (
     <div className="news-feed" role="feed" aria-label="Latest news">
       {news.length === 0 ? (
-        <div className="news-item text-center">
-          <p className="text-gray-500">No announcements yet. Check back soon!</p>
+        <div className="news-item text-center py-12">
+          <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <p className="mt-4 text-lg text-gray-600">No news announcements posted yet</p>
+          <p className="mt-1 text-gray-500">Check back soon for updates.</p>
         </div>
       ) : (
         news.map((item, index) => (
