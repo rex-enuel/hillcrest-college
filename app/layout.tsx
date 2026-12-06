@@ -56,8 +56,8 @@ export default function RootLayout({
                 <li role="none"><Link href="/" className="nav-link">Home</Link></li>
                 <li role="none"><Link href="/about" className="nav-link">About Us</Link></li>
                 <li role="none"><Link href="/admissions" className="nav-link">Admissions</Link></li>
+                <li role="none"><Link href="/academics" className="nav-link">Academics</Link></li>
                 <li role="none"><Link href="/news" className="nav-link">News</Link></li>
-                <li role="none"><Link href="/portal/results" className="nav-link">Portal</Link></li>
                 <li role="none"><Link href="/contact" className="nav-link">Contact</Link></li>
               </ul>
             </nav>
@@ -79,6 +79,7 @@ export default function RootLayout({
                 <li><Link href="/">Home</Link></li>
                 <li><Link href="/about">About Us</Link></li>
                 <li><Link href="/admissions">Admissions</Link></li>
+                <li><Link href="/academics">Academics</Link></li>
                 <li><Link href="/contact">Contact</Link></li>
               </ul>
             </nav>

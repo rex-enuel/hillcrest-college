@@ -131,7 +131,7 @@ export function MobileHeader() {
           <li role="none"><Link href="/about" className="nav-link py-3 px-4 text-lg font-medium block" role="menuitem" onClick={closeMenu}>About Us</Link></li>
           <li role="none"><Link href="/admissions" className="nav-link py-3 px-4 text-lg font-medium block" role="menuitem" onClick={closeMenu}>Admissions</Link></li>
           <li role="none"><Link href="/news" className="nav-link py-3 px-4 text-lg font-medium block" role="menuitem" onClick={closeMenu}>News & Announcements</Link></li>
-          <li role="none"><Link href="/portal/results" className="nav-link py-3 px-4 text-lg font-medium block" role="menuitem" onClick={closeMenu}>Student Portal</Link></li>
+          <li role="none"><Link href="/academics" className="nav-link py-3 px-4 text-lg font-medium block" role="menuitem" onClick={closeMenu}>Academics</Link></li>
           <li role="none"><Link href="/contact" className="nav-link py-3 px-4 text-lg font-medium block" role="menuitem" onClick={closeMenu}>Contact Us</Link></li>
           <li role="none"><Link href="/admissions#apply" className="btn btn-accent w-full text-center mt-4 py-3" role="menuitem" onClick={closeMenu}>Apply Now</Link></li>
         </ul>
